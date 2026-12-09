@@ -329,6 +329,15 @@ a {
 
 }
 
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    list-style: none;
+    padding: 0;
+}
+
+
 @media (min-width: 768px){
     .hero-grid {
         grid-template-columns: 2fr 1fr;

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail</title>
+    <title>Group of The Month</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -15,14 +15,14 @@
 <body>
     <nav class="navbar md:navbar-expand bg-1">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">University Tours</a>
+            <a class="navbar-brand" href="index.html">UTM Campus Groups Hub</a>
             <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
                 aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon" aria-hidden="true"></span>
             </button>
             <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
                 <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                    <h5 class="drawer-title" id="navbarDrawerLabel">UTM Campus Groups Hub</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
                 </div>
                 <div class="drawer-body mb-2 md:mb-0">
@@ -31,14 +31,16 @@
                             <a class="nav-link" href="index.html">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="detail.html">Details</a>
+                            <a class="nav-link active" aria-current="page" href="detail.html">Group of the Month</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
+                            <a class="nav-link" href="contact.html">Apply</a>
                         </li>
-                        <li class="nav-item"><button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button></li>
+                        <li class="nav-item"><button type="button" id="themeBtn" class="btn-subtle theme-secondary"
+                                aria-pressed="false">Dark mode</button></li>
                         <li class="nav-item">
-                            <span class="nav-link">Saved: <span class="badge theme-primary" id="savedCount">0</span></span>
+                            <span class="nav-link">Saved: <span class="badge theme-primary"
+                                    id="savedCount">0</span></span>
                         </li>
                     </ul>
 
@@ -47,19 +49,93 @@
         </div>
     </nav>
 
-    
+    <main class="container my-5">
 
-    <main>
+        <section class="mb-4">
+            <h1>Group Of The Month: CFRE</h1>
+            <p>Throughout the month of November, CFRE Radio proved to be a group leading the charge amongst students.
+            </p>
+        </section>
 
-        <h1></h1>
-        <p></p>
+        <div class="row g-4">
+            <section class="md:col-8">
+                <h2>CFRE in November</h2>
+                <img src="images/november.png" class="img-fluid" alt="CFRE out on campus!">
 
-        
+                <h3>Key Accomplishments</h3>
+
+                <div class="accordion">
+                    <details class="accordion-item" name="accordionExample" open>
+                        <summary class="accordion-header">
+                            <strong>Volunteer Outreach</strong>
+                            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m2 5 6 6 6-6" />
+                            </svg>
+                        </summary>
+                        <div class="accordion-body">
+                            CFRE doubled its volunteer team in the month of Novemeber, with active initiatives such as
+                            the launch of a music submission guide for students, and DJ workshop for aspiring
+                            performers.
+                        </div>
+                    </details>
+                    <details class="accordion-item" name="accordionExample">
+                        <summary class="accordion-header">
+                            <strong>Campus Generosity</strong>
+                            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m2 5 6 6 6-6" />
+                            </svg>
+                        </summary>
+                        <div class="accordion-body">
+                            As a student funded Levy group, CFRE looks to always give back to the same students who fund
+                            their programming. To do this, CFRE offered countless interactive activities and fun games
+                            for students to earn practical prizes they deserve.
+                        </div>
+                    </details>
+                    <details class="accordion-item" name="accordionExample">
+                        <summary class="accordion-header">
+                            <strong>Industry Access</strong>
+                            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m2 5 6 6 6-6" />
+                            </svg>
+                        </summary>
+                        <div class="accordion-body">
+                            In the month of Novemeber, CFRE launched <strong>Industry Access</strong>, a new, innovative
+                            series interviewing executives and performers in the music series for tips, challenges and
+                            growth models to provide to aspiring students.
+                        </div>
+                    </details>
+                </div>
+
+            </section>
+            <aside class="md:col-4">
+                <h2>Quick Info</h2>
+                <ul class="stats-grid">
+                    <li>Website: <a href="https://cfreradio.ca">cfreradio.ca</a></li>
+                    <li>Highlighted member: Joseph Lozinski, 3rd Year DEM Student and CFRE Media Director, helping revive the group on campus.
+                    </li>
+                    <li>Contact: media@cfreradio.ca</li>
+                </ul>
+
+            </aside>
+
+        </div>
+
+
 
     </main>
 
     <footer class="site-footer">
-        
+        <p class="p-footer">© 2026 CCT360 Project Two - Joseph Lozinski</p>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="https://www.linkedin.com/in/josephlozinski/">Linkedin</a></li>
+                <li><a href="https://github.com/josephlozinski">Github</a></li>
+                <li><a href="mailto:j.lozinski@mail.utoronto.ca">Email</a></li>
+            </ul>
+        </nav>
     </footer>
 
 </body>

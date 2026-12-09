@@ -11,6 +11,16 @@ themeBtn.addEventListener("click", () =>{
     themeBtn.setAttribute("aria-pressed", goDark);
 })
 
+//Contact character counter
+const message = document.getElementById("fieldTextarea");
+const charCount = document.getElementById("charCount");
+
+if (message) {
+    message.addEventListener("input", () => {
+        charCount.textContent = `${message.value.length} / 500 minimum`;
+    });
+}
+
 //cards//
 function cardHTML(club){
 
