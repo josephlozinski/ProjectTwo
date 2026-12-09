@@ -1,5 +1,5 @@
-const tours = [
-  { id: 1, title: "", category: "", image: "", description: ""},
+const clubs = [
+  { id: 1, title: "African Student Association", category: "Club", image: "", president: "", contact: "ace@utmsu.ca"},
   { id: 2, title: "", category: "", image: "", description: ""},
   { id: 3, title: "", category: "", image: "", description: ""},
   { id: 4, title: "", category: "", image: "", description: ""},
