@@ -1,5 +1,8 @@
 const themeBtn = document.querySelector("#themeBtn");
+const savedCount = document.querySelector("#savedCount");
+const clubList = document.getElementById("clubList");
 
+//dark mode
 themeBtn.addEventListener("click", () =>{
     const root = document.documentElement;
     const goDark = root.getAttribute("data-bs-theme") !== "dark";
@@ -8,45 +11,59 @@ themeBtn.addEventListener("click", () =>{
     themeBtn.setAttribute("aria-pressed", goDark);
 })
 
-const savedCount = document.querySelector("#savedCount");
+//cards//
+function cardHTML(club){
 
-tourList.innerHTML = items.map(cardHTML).join("");
+    return `
+        <div class="col-12 md:col-6 lg:col-4">
+            <article class="card h-100">
+            <img src="${club.image}" class="card-img-top" alt="${club.alt}" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <p class="card-meta">${club.category}</p>
+                    <h2 class="card-title h5">${club.title}</h2>
+                    <p class="card-text">${club.description}</p>
 
-tourList.addEventListener("click", (event) =>{
+                    <div class="club-extra" id="extra-${club.id}" hidden>
+                        <p>President: ${club.president}</p>
+                        <p>Contact: <a href="mailto:${club.email}">${club.email}</a></p>
+                    </div>
 
+                    <div class="d-flex gap-2 mt-auto">
+                        <button type="button" class="btn-subtle theme-secondary details-btn"
+                            aria-expanded="false" aria-controls="extra-${club.id}">Details</button>
+                        <button type="button" class="btn-solid theme-primary save-btn"
+                            data-id="${club.id}" aria-pressed="false">Save</button>
+                    </div>
+                </div>
+            </article>
+        </div>`;
+}
+
+//save club
+clubList.addEventListener("click", (event) => {
     const btn = event.target.closest(".save-btn");
     if (!btn) return;
 
     const isSaved = btn.classList.toggle("is-saved");
     btn.textContent = isSaved ? "Saved" : "Save";
     btn.setAttribute("aria-pressed", String(isSaved));
+    savedCount.textContent = clubList.querySelectorAll(".is-saved").length;
+});
 
-    savedCount.textContent = tourList.querySelectorAll(".is-saved").length
+clubList.addEventListener("click", (event) => {
+    const btn = event.target.closest(".details-btn");
+    if (!btn) return;
 
+    const extra = document.getElementById(btn.getAttribute("aria-controls"));
+    const isOpen = btn.getAttribute("aria-expanded") === "true";
 
-})
-
-//cards//
-
-function cardHTML(club){
-
-    return `
-        <div class ="col-12 col-md-6 col-lg-4">
-            <div class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title">${club.title}</h3>
-                    <p>${club.category} · ${priceLabel(club.price)}</p>
-                    <button type="button" class="btn-solid theme-primary mt-auto save-btn"
-                    data-id="${club.id}" aria-pressed="false">Save</button>
-                </div>
-            </div>
-        </div>`;
-
-}
+    extra.hidden = isOpen;
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    btn.textContent = isOpen ? "Details" : "Hide details";
+});
 
 function renderCards(list) {
-  const container = document.getElementById("clubList");
-  container.innerHTML = list.map(createCard).join("");
+    clubList.innerHTML = list.map(cardHTML).join("");
 }
 
 renderCards(clubs);
