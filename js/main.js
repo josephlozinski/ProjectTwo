@@ -1,30 +1,21 @@
 const themeBtn = document.querySelector("#themeBtn");
 const savedCount = document.querySelector("#savedCount");
 const clubList = document.getElementById("clubList");
-
-//dark mode
-themeBtn.addEventListener("click", () =>{
-    const root = document.documentElement;
-    const goDark = root.getAttribute("data-bs-theme") !== "dark";
-    root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
-    themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
-    themeBtn.setAttribute("aria-pressed", goDark);
-})
-
-//Contact character counter
 const message = document.getElementById("fieldTextarea");
 const charCount = document.getElementById("charCount");
 
-if (message) {
-    message.addEventListener("input", () => {
-        charCount.textContent = `${message.value.length} / 500 minimum`;
-    });
-}
+//dark mode
+themeBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  const goDark = root.getAttribute("data-bs-theme") !== "dark";
+  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", goDark);
+});
 
-//cards//
-function cardHTML(club){
-
-    return `
+//builds the html for club card automatically
+function cardHTML(club) {
+  return `
         <div class="col-12 md:col-6 lg:col-4">
             <article class="card h-100">
             <img src="${club.image}" class="card-img-top" alt="${club.alt}" loading="lazy">
@@ -49,31 +40,45 @@ function cardHTML(club){
         </div>`;
 }
 
-//save club
-clubList.addEventListener("click", (event) => {
-    const btn = event.target.closest(".save-btn");
-    if (!btn) return;
-
-    const isSaved = btn.classList.toggle("is-saved");
-    btn.textContent = isSaved ? "Saved" : "Save";
-    btn.setAttribute("aria-pressed", String(isSaved));
-    savedCount.textContent = clubList.querySelectorAll(".is-saved").length;
-});
-
-clubList.addEventListener("click", (event) => {
-    const btn = event.target.closest(".details-btn");
-    if (!btn) return;
-
-    const extra = document.getElementById(btn.getAttribute("aria-controls"));
-    const isOpen = btn.getAttribute("aria-expanded") === "true";
-
-    extra.hidden = isOpen;
-    btn.setAttribute("aria-expanded", String(!isOpen));
-    btn.textContent = isOpen ? "Details" : "Hide details";
-});
-
+//renders all the cards onto the index page
 function renderCards(list) {
-    clubList.innerHTML = list.map(cardHTML).join("");
+  clubList.innerHTML = list.map(cardHTML).join("");
 }
 
-renderCards(clubs);
+//character counter for contact message
+if (message) {
+  message.addEventListener("input", () => {
+    charCount.textContent = `${message.value.length} / 500 minimum`;
+  });
+}
+
+
+//as club list is only used on one page, contain in  this so it only runs on index.html
+if (clubList) {
+  
+    //to save club
+    clubList.addEventListener("click", (event) => {
+        const btn = event.target.closest(".save-btn");
+        if (!btn) return;
+
+        const isSaved = btn.classList.toggle("is-saved");
+        btn.textContent = isSaved ? "Saved" : "Save";
+        btn.setAttribute("aria-pressed", String(isSaved));
+        savedCount.textContent = clubList.querySelectorAll(".is-saved").length;
+    });
+
+    //to toggle details
+    clubList.addEventListener("click", (event) => {
+        const btn = event.target.closest(".details-btn");
+        if (!btn) return;
+
+        const extra = document.getElementById(btn.getAttribute("aria-controls"));
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+
+        extra.hidden = isOpen;
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        btn.textContent = isOpen ? "Details" : "Hide details";
+    });
+
+  renderCards(clubs);
+}
