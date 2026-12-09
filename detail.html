@@ -1,82 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Detail</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
 
-    <body>
+<body>
+    <nav class="navbar md:navbar-expand bg-1">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">University Tours</a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+                aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body mb-2 md:mb-0">
+                    <ul class="nav navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="detail.html">Details</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item"><button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button></li>
+                        <li class="nav-item">
+                            <span class="nav-link">Saved: <span class="badge theme-primary" id="savedCount">0</span></span>
+                        </li>
+                    </ul>
+
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    
+
+    <main>
+
+        <h1></h1>
+        <p></p>
+
         
-        <header class ="site-header">
-            <div class="logo">Portfolio Site</div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="detail.html">Episode Review</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
 
-        <main class="detail-layout">
-            
-            <section class="detail-hero">
-                <h1>Stu On The Street: Episode 3</h1>
-                <h2>Michael Jackson Song Challenge</h2>    
-                <p class ="lead-text">Let's examine the performance of the latest installment on the TikTok page. </p>
-                
-            </section>
+    </main>
 
-            <section class = "content-grid">
+    <footer class="site-footer">
+        
+    </footer>
 
-                <section class="main-content">
-                    <p>Relevant Challenges: After averaging over a thousand views per epsiode, the first two episodes of season two fall below the baseline. 
-                        To tackle this, we highlight a prominent artist (the king of pop himself)
-                    </p>
-                    <div class="image-row">
-                        <img src="https://st3.depositphotos.com/1663755/17626/i/1600/depositphotos_176264122-stock-photo-stressed-3d-characters-with-bad.jpg"
-                        alt="Statistical placeholder">
-                        <img src="https://thumbs.dreamstime.com/b/d-render-man-cartoon-character-ascending-green-graph-growing-chart-goes-up-business-clip-art-isolated-d-render-man-cartoon-201082542.jpg"
-                        alt="Statistical placeholder">
-                    </div>
-                    <p>Results & Key Outcomes: Video doubles past view counts as a return to form for the series. One of my favourite shoots!</p>
-                    
-                </section>
-
-                <section class ="metadata-sidebar">
-                    <h2>Quick Info:</h2>
-                    <h3>Released: October 23, 2026</h3>
-                    <h3>Tools Utilized for Filming:</h3>
-                    <ul class="tools-used"> 
-                        <li>Filmed on Iphone 16</li>
-                        <li>Lavalier Mics</li>
-                        <li>Edited in Adobe Premiere Pro, Intro animation in Adobe After Effects</li>
-                    </ul>
-                    <h3>Volunteer Utilized:</h3>
-                    <ul class="team-members"> 
-                        <li>Thelma (Filming)</li>
-                    </ul>
-                </section>
-
-
-            </section>
-             
-        </main>
-
-        <footer class="site-footer">
-            <p class="p-footer">© 2026 Portfolio - Joseph Lozinski</p>
-            <nav>
-                <ul class = "nav-links">
-                    <li><a href="https://www.linkedin.com/in/josephlozinski/">Linkedin</a></li>
-                    <li><a href="https://github.com/josephlozinski">Github</a></li>
-                    <li><a href="mailto:j.lozinski@mail.utoronto.ca">Email</a></li>
-                </ul>
-            </nav>
-        </footer>
-
-    </body>
+</body>
 
 </html>

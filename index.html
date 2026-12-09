@@ -1,99 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Portfolio Project</title>
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
-    </head>
-    <body>
-        <header class ="site-header">
-            <div class="logo">Portfolio Site</div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="detail.html">Episode Review</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Project</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
 
-        <main class="container">
-            
-            <section class="hero-grid">
-                
-                <section class="spotlight-banner">
-                    <h1>Joseph Lozinski</h1>
-                    <h2>Digital Enterprise Management Student at the University of Toronto</h2>
-                    <button>Contact</button>
-
-                </section>
-
-                <section class ="sidebar">
-                    <h2>About Me</h2>
-                    <p>Media Director of CFRE Radio from Toronto, my love for creation bleeds through all my work, professionally and creatively.</p>
-                    <ul class="nav-links"> 
-                        <li><a href ="https://www.google.com/search?q=toronto+raptors&oq=toronto+raptors&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTINCAEQLhiDARixAxiABDIGCAIQIxgnMg0IAxAAGIMBGLEDGIAEMg0IBBAAGIMBGLEDGIAEMg0IBRAAGIMBGLEDGIAEMhAIBhAAGIMBGLEDGIAEGIoFMg0IBxAAGIMBGLEDGIAEMg0ICBAAGIMBGLEDGIAEMgoICRAAGLEDGIAE0gEIMzAyMGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8#sie=t;/m/0jmcb;3;/m/05jvx;mt;fp;1;;;;-1">
-                            Linkedin</a></li>
-                        <li><a href = "https://www.google.com/search?q=maple+leafs&oq=maple+leafs&gs_lcrp=EgZjaHJvbWUqBggAECMYJzIGCAAQIxgnMhIIARAuGEMYgwEYsQMYgAQYigUyBggCECMYJzISCAMQABhDGIMBGLEDGIAEGIoFMhIIBBAAGEMYgwEYsQMYgAQYigUyDAgFEAAYQxiABBiKBTIMCAYQABhDGIAEGIoFMgYIBxAFGEDSAQgzMTc5ajBqOagCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8#sie=m;/g/11nr5vmplv;7;/m/05gwr;dt;fp;1;;;;-1">
-                            CFRE Radio</a></li>
-                        <li><a href = "detail.html">
-                            Featured Project</a></li>
+<body>
+    <nav class="navbar md:navbar-expand bg-1">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">University Tours</a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+                aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body mb-2 md:mb-0">
+                    <ul class="nav navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="detail.html">Details</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item"><button type="button" id="themeBtn" class="btn-subtle theme-secondary"
+                                aria-pressed="false">Dark mode</button></li>
+                        <li class="nav-item">
+                            <span class="nav-link">Saved: <span class="badge theme-primary"
+                                    id="savedCount">0</span></span>
+                        </li>
                     </ul>
-                </section>
 
-            </section>
+                </div>
+            </dialog>
+        </div>
+    </nav>
 
-            <section class = "cards-gallery">
+    <main>
 
-                <article class="card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt2zEKbWoSNJyW6dO99KvCPhTA_i7MwwBT84x4ww0huA8MpQuXI0vDNexi&s=10"
-                     alt="Charli XCX Song Challenge">
-                    <h2>Stu On The Street</h2>
-                    <p>An original "Man On The Street" style series exploring pop culture in games and trivia. Primarily music oriented (Adobe Premiere Pro, After Effects).</p>
-                    <h3><a href = "https://www.tiktok.com/@cfre.radio/video/7699879382340340998">
-                           Latest Episode</a></h3>
+        <div class="container 2xl:col-8 px-4 py-5">
+            <div class="row lg:flex-row-reverse align-items-center g-5 py-5">
+                <div class="col-10 sm:col-8 lg:col-6">
+                    <img src="https://getbootstrap.com/docs/6.0/examples/heroes/bootstrap-docs.png"
+                        class="d-block lg:mx-auto img-fluid" alt="Bootstrap documentation" width="3438" height="2168"
+                        loading="lazy">
+                </div>
+                <div class="lg:col-6">
+                    <h1 class="fs-4xl fw-bold fg-emphasis-inverse lh-1 mb-3">Responsive left-aligned hero with image
+                    </h1>
+                    <p class="fs-lg fw-light">Quickly design and customize responsive mobile-first sites with Bootstrap,
+                        the world’s most popular front-end open source toolkit, featuring Sass variables and mixins,
+                        responsive grid system, extensive prebuilt components, and powerful JavaScript plugins.</p>
+                    <div class="d-grid gap-2 md:d-flex md:justify-content-start">
+                        <button type="button" class="btn-solid theme-primary btn-lg px-4 md:me-2">Primary</button>
+                        <button type="button" class="btn-outline theme-secondary btn-lg px-4">Default</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                </article>
-
-                <article class="card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWzSYFViSvW6ZaYQI9o3t0Gleg1d-yuUG8j2d2CPDgQtWo1P4ZH8gFnCk&s=10"
-                     alt="Stevie Wonder Throwback">
-                    <h2>CFRE Throwback</h2>
-                    <p>A series exploring music history through the days of the week. Jumping throuhgout decades, the series shows no bounds to genre or niche. (Canva)</p>
-                    <h3><a href = "https://www.tiktok.com/@cfre.radio/video/7697337724600175892">
-                           Newest Throwback</a></h3>
-
-                </article>
-
-                <article class="card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOm8SPUz-VdPRl6G6AK6Pi-1SUuMutXsMoO97_g-KBMW03DQuL9n32CIU&s=10"
-                     alt="Weekly Playlist">
-                    <h2>Weekly Playlist</h2>
-                    <p>A curated playlist of primarily Canadian artists, made to uncover the local talent to larger audiences. Often balanced with larger songs to cultivate audience. (Canva)</p>
-                    <h3><a href = "https://www.tiktok.com/@cfre.radio/video/7691827375146913031">
-                           This Week's Playlist</a></h3>
-
-                </article>
+        <div class="row g-4" id="tourList"></div>
 
 
-            </section>
-             
-        </main>
+    </main>
 
-        <footer class="site-footer">
-            <p class="p-footer">© 2026 Portfolio - Joseph Lozinski</p>
-            <nav>
-                <ul class = "nav-links">
-                    <li><a href="https://www.linkedin.com/in/josephlozinski/">Linkedin</a></li>
-                    <li><a href="https://github.com/josephlozinski">Github</a></li>
-                    <li><a href="mailto:j.lozinski@mail.utoronto.ca">Email</a></li>
-                </ul>
-            </nav>
-        </footer>
+    <footer class="site-footer">
+        <p class="p-footer">© 2026 Portfolio - Joseph Lozinski</p>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="https://www.linkedin.com/in/josephlozinski/">Linkedin</a></li>
+                <li><a href="https://github.com/josephlozinski">Github</a></li>
+                <li><a href="mailto:j.lozinski@mail.utoronto.ca">Email</a></li>
+            </ul>
+        </nav>
+    </footer>
 
-    </body>
+</body>
 
 </html>
