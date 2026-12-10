@@ -53,33 +53,31 @@ if (message) {
   });
 }
 
-
 //as club list is only used on one page, contain in  this so it only runs on index.html
 if (clubList) {
-  
-    //to save club
-    clubList.addEventListener("click", (event) => {
-        const btn = event.target.closest(".save-btn");
-        if (!btn) return;
+  //to save club
+  clubList.addEventListener("click", (event) => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
 
-        const isSaved = btn.classList.toggle("is-saved");
-        btn.textContent = isSaved ? "Saved" : "Save";
-        btn.setAttribute("aria-pressed", String(isSaved));
-        savedCount.textContent = clubList.querySelectorAll(".is-saved").length;
-    });
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", String(isSaved));
+    savedCount.textContent = clubList.querySelectorAll(".is-saved").length;
+  });
 
-    //to toggle details
-    clubList.addEventListener("click", (event) => {
-        const btn = event.target.closest(".details-btn");
-        if (!btn) return;
+  //to toggle details
+  clubList.addEventListener("click", (event) => {
+    const btn = event.target.closest(".details-btn");
+    if (!btn) return;
 
-        const extra = document.getElementById(btn.getAttribute("aria-controls"));
-        const isOpen = btn.getAttribute("aria-expanded") === "true";
+    const extra = document.getElementById(btn.getAttribute("aria-controls"));
+    const isOpen = btn.getAttribute("aria-expanded") === "true";
 
-        extra.hidden = isOpen;
-        btn.setAttribute("aria-expanded", String(!isOpen));
-        btn.textContent = isOpen ? "Details" : "Hide details";
-    });
+    extra.hidden = isOpen;
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    btn.textContent = isOpen ? "Details" : "Hide details";
+  });
 
   renderCards(clubs);
 }

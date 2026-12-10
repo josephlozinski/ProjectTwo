@@ -1,6 +1,6 @@
 :root {
     --color-brand: #0076b6;
-    --color-page: #B0B7BC; 
+    --color-page: #B0B7BC;
     --color-surface: #ffffff;
     --color-text: #000000;
     --color-muted: #003765;
@@ -13,10 +13,15 @@
     --space-lg: 2rem;
     --radius: 8px;
     --border-width: 4px;
-    --font-body: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; --weight-body: 400;
-    --font-heading: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; --weight-heading: 800;  
+    --font-body: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --weight-body: 400;
+    --font-heading: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --weight-heading: 800;
     --bs-primary-base: var(--color-brand);
     --bs-primary-bg: var(--color-brand);
+    --color-navbar: #0076b6;
+    --color-navbar-text: #ffffff;
+    --color-active: #ffffff; 
 }
 
 [data-bs-theme="dark"] {
@@ -26,6 +31,9 @@
     --color-muted: #0076b6;
     --color-focus: #66b8e8;
     --color-heading: #0076b6;
+    --color-navbar: #000716;
+    --color-navbar-text: #f4f4f9;
+    --color-active: #66b8e8;
 
 }
 
@@ -36,21 +44,17 @@ body {
     color: var(--color-text);
 }
 
-h1, h2, h3, h4, h5, h6, .navbar-brand, .drawer-title {
+h1, h2, h3, h4, h5, h6, .drawer-title {
     font-family: var(--font-heading);
     font-weight: var(--weight-heading)
 }
 
-h1{
+h1 {
     color: var(--color-heading);
 }
 
 .img-fluid {
     border-radius: var(--radius);
-}
-
-.navbar {
-    border-bottom: var(--border-width) solid var(--color-brand);
 }
 
 .card {
@@ -84,7 +88,7 @@ h1{
 }
 
 
-main section > img {
+main section>img {
     display: block;
     width: 100%;
     height: 320px;
@@ -140,6 +144,24 @@ main section > img {
     font-family: var(--font-heading);
 }
 
+.navbar {
+    background-color: var(--color-navbar);
+    border-bottom: var(--border-width) solid var(--color-brand);
+    color: var(--color-navbar-text);
+    font-weight: 700;
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--color-navbar-text);
+    font-weight: 700;
+}
+
+.drawer {
+    background-color: var(--color-navbar);
+    color: var(--color-navbar-text);
+}
+
 .nav-links {
     display: flex;
     flex-direction: row;
@@ -151,6 +173,7 @@ main section > img {
 
 .nav-link.active {
     color: var(--color-active);
+    text-decoration: underline;
 }
 
 main aside {
