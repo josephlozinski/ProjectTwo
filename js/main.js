@@ -11,6 +11,7 @@ themeBtn.addEventListener("click", () => {
   root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
   themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
   themeBtn.setAttribute("aria-pressed", goDark);
+  localStorage.setItem("theme", goDark ? "dark" : "light");
 });
 
 //builds the html for club card automatically

@@ -7,13 +7,14 @@
     --color-heading: #003765;
     --color-saved: #1a7f37;
     --color-focus: #0076b6;
+    --color-active: #0076b6;
     --space-sm: 0.5rem;
     --space-md: 1rem;
     --space-lg: 2rem;
     --radius: 8px;
     --border-width: 4px;
-    --font-body: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    --font-heading: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    --font-body: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; --weight-body: 400;
+    --font-heading: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; --weight-heading: 800;  
     --bs-primary-base: var(--color-brand);
     --bs-primary-bg: var(--color-brand);
 }
@@ -30,13 +31,14 @@
 
 body {
     font-family: var(--font-body);
+    font-weight: var(--weight-body);
     background-color: var(--color-page);
     color: var(--color-text);
 }
 
-/* CUSTOMIZE: which elements use the heading font */
-h1, h2, h3, h4, h5, h6, .navbar-brand {
+h1, h2, h3, h4, h5, h6, .navbar-brand, .drawer-title {
     font-family: var(--font-heading);
+    font-weight: var(--weight-heading)
 }
 
 h1{
@@ -138,10 +140,6 @@ main section > img {
     font-family: var(--font-heading);
 }
 
-.site-footer p {
-    margin: 0;
-}
-
 .nav-links {
     display: flex;
     flex-direction: row;
@@ -149,6 +147,32 @@ main section > img {
     list-style: none;
     padding: 0;
     margin: 0;
+}
+
+.nav-link.active {
+    color: var(--color-active);
+}
+
+main aside {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-brand);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+}
+
+.stats-grid li {
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius);
+    padding: var(--space-sm);
 }
 
 .site-footer a {
@@ -159,7 +183,6 @@ main section > img {
 .site-footer a:hover {
     text-decoration: underline;
 }
-
 
 a:focus-visible,
 button:focus-visible,
