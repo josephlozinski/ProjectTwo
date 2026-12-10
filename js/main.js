@@ -31,7 +31,7 @@ function cardHTML(club) {
                     </div>
 
                     <div class="d-flex gap-2 mt-auto">
-                        <button type="button" class="btn-subtle theme-secondary details-btn"
+                        <button type="button" class="btn-solid theme-primary details-btn"
                             aria-expanded="false" aria-controls="extra-${club.id}">Details</button>
                         <button type="button" class="btn-solid theme-primary save-btn"
                             data-id="${club.id}" aria-pressed="false">Save</button>

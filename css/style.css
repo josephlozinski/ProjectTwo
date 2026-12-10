@@ -21,7 +21,8 @@
     --bs-primary-bg: var(--color-brand);
     --color-navbar: #0076b6;
     --color-navbar-text: #ffffff;
-    --color-active: #ffffff; 
+    --color-active: #ffffff;
+
 }
 
 [data-bs-theme="dark"] {
@@ -32,9 +33,8 @@
     --color-focus: #66b8e8;
     --color-heading: #0076b6;
     --color-navbar: #000716;
-    --color-navbar-text: #f4f4f9;
+    --color-navbar-text: #ffffff;
     --color-active: #66b8e8;
-
 }
 
 body {
@@ -42,6 +42,11 @@ body {
     font-weight: var(--weight-body);
     background-color: var(--color-page);
     color: var(--color-text);
+}
+
+.details-btn[aria-expanded="true"] {
+    background-color: var(--color-muted);
+    color: var(--color-surface);
 }
 
 h1, h2, h3, h4, h5, h6, .drawer-title {
