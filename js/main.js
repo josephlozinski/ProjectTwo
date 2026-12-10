@@ -14,6 +14,14 @@ themeBtn.addEventListener("click", () => {
   localStorage.setItem("theme", goDark ? "dark" : "light");
 });
 
+//restores saved theme when page loads
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "dark") {
+  document.documentElement.setAttribute("data-bs-theme", "dark");
+  themeBtn.textContent = "Light mode";
+  themeBtn.setAttribute("aria-pressed", "true");
+}
+
 //builds the html for club card automatically
 function cardHTML(club) {
   return `
